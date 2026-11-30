@@ -1,4 +1,4 @@
-import type { Product } from "../types/product"
+import type { Product } from "../../../features/product/model/types"
 
 interface ProductCardProps{
     product: Product
