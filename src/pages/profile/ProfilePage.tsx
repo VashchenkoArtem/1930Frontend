@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import { useGetMeQuery } from "../../entities/user/api/userApi";
+import { useAuth } from "../../entities/user/model/useauth";
 
 export function ProfilePage(){
-    const { data: user, isLoading, isError } = useGetMeQuery();
-    if(isLoading){
+    const { user, isUserLoading } = useAuth();
+    if(isUserLoading){
         return (
             <h1>Завантаження профілю</h1>
         )
@@ -11,7 +11,7 @@ export function ProfilePage(){
     return (
         <section> 
             <h1>Мій профіль</h1>
-            { isError || !user ?
+            { !user ?
                 (<p>Дані профілю недоступні. <Link to="/login">Перейти до входу</Link></p>)
             :
                 <p>Email: {user.email}</p>
