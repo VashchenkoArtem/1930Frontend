@@ -1,5 +1,5 @@
+import type { Product } from "../../../entities/product/model/types";
 import { ProductCard } from "../../../entities/product/ui/ProductCard";
-import type { Product } from "../model/types";
 
 interface ProductListProps{
     products: Product[];
